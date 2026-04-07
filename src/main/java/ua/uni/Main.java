@@ -54,22 +54,22 @@ public class Main {
                 s.getStart().getHour() < 12 || s.getIntensity() == Intensity.HIGH;
         List<WorkoutSession> filtered = lab.pick(sessions, morningOrHigh);
 
-        Function<WorkoutSession, String> labelFunction = s -> s.getTitle() + " -> " + s.label();
+        Function<WorkoutSession, String> labelFunction = s -> s.getTitle()  + s.label();
         List<String> labelsFromLambda = lab.labels(filtered, labelFunction);
         List<String> labelsFromMethodRef = lab.labels(filtered, WorkoutSession::label);
 
         int calories = lab.estimate(filtered.get(0), s -> s.getDurationMinutes() * intensityMultiplier(s.getIntensity()));
 
-        System.out.println("=== Filtered sessions (morning OR high) ===");
+        System.out.println("Filtered sessions (morning OR high)");
         lab.notifyEach(filtered, s -> System.out.println(s.label() + ", ends at " + s.end()));
 
-        System.out.println("\n=== Labels via lambda Function ===");
+        System.out.println("\n Labels via lambda Function");
         labelsFromLambda.forEach(System.out::println);
 
-        System.out.println("\n=== Labels via method reference ===");
+        System.out.println("\n Labels via method reference");
         labelsFromMethodRef.forEach(System.out::println);
 
-        System.out.println("\nEstimated calories for first filtered session: " + calories);
+        System.out.println("\n Estimated calories for first filtered session: " + calories);
 
         List<WorkoutSession> anonymousSorted = new ArrayList<>(sessions);
         List<WorkoutSession> lambdaSorted = new ArrayList<>(sessions);
@@ -104,7 +104,7 @@ public class Main {
     }
 
     private static void printSessions(String title, List<WorkoutSession> sessions) {
-        System.out.println("\n=== " + title + " ===");
+        System.out.println("\n" + title);
         for (WorkoutSession session : sessions) {
             System.out.println(session.getStart() + " | " + session.getDurationMinutes() + " min | " + session.label());
         }
